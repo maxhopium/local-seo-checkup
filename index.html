@@ -1425,7 +1425,7 @@
       els.manualChecklist.addEventListener("change", updateManualProgress);
 
       renderManualChecklist();
-      setMode("live");
+      setMode(WORKER_URL ? "live" : "paste");
     })();
   </script>
 </body>

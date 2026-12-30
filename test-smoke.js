@@ -87,7 +87,8 @@ async function run() {
     mobileLive2Site: null,
     fallbackBlockedToPaste: null,
     fallbackPsi429: null,
-    privacyPage: null
+    privacyPage: null,
+    defaultMode: null
   };
 
   try {
@@ -305,6 +306,73 @@ async function run() {
       pageErrors: fbPageErrors.length
     };
     await fbCtx.close();
+
+    // -------------------------------------------------------------
+    // 4. Default tab depends on whether a Worker is configured
+    // -------------------------------------------------------------
+    const defaultCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const defaultPage = await defaultCtx.newPage();
+    const defaultErrors = [];
+    defaultPage.on("console", (msg) => {
+      if (msg.type() === "error") defaultErrors.push(msg.text());
+    });
+    defaultPage.on("pageerror", (err) => defaultErrors.push(String(err)));
+
+    const indexSource = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const defaultConfig = indexSource.match(/const DEFAULT_WORKER_URL\s*=\s*(["'])(.*?)\1\s*;/);
+    assert.ok(defaultConfig, "DEFAULT_WORKER_URL configuration must be present");
+    const configuredDefault = defaultConfig[2].replace(/\/+$/, "");
+
+    async function readMode() {
+      return defaultPage.evaluate(() => ({
+        livePressed: document.getElementById("btnModeLive").getAttribute("aria-pressed"),
+        pastePressed: document.getElementById("btnModePaste").getAttribute("aria-pressed"),
+        liveHidden: document.getElementById("liveInputs").classList.contains("hidden"),
+        pasteHidden: document.getElementById("pasteInputs").classList.contains("hidden")
+      }));
+    }
+    function assertMode(actual, expected) {
+      const live = expected === "live";
+      assert.deepEqual(actual, {
+        livePressed: String(live),
+        pastePressed: String(!live),
+        liveHidden: !live,
+        pasteHidden: live
+      });
+    }
+
+    const expectedWithoutParam = configuredDefault ? "live" : "paste";
+    await defaultPage.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    assertMode(await readMode(), expectedWithoutParam);
+    await defaultPage.click("#btnModeLive");
+    assertMode(await readMode(), "live");
+
+    await defaultPage.goto(appUrl, { waitUntil: "networkidle" });
+    assertMode(await readMode(), "live");
+
+    // Also verify the other DEFAULT_WORKER_URL setting without changing site files.
+    const alternateDefault = configuredDefault ? "" : workerUrl;
+    const alternateSource =
+      indexSource.slice(0, defaultConfig.index) +
+      "const DEFAULT_WORKER_URL = " + JSON.stringify(alternateDefault) + ";" +
+      indexSource.slice(defaultConfig.index + defaultConfig[0].length);
+    await defaultPage.route(baseUrl + "/", (route) =>
+      route.fulfill({ status: 200, contentType: "text/html", body: alternateSource })
+    );
+    await defaultPage.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    assertMode(await readMode(), configuredDefault ? "paste" : "live");
+    await defaultPage.click("#btnModeLive");
+    assertMode(await readMode(), "live");
+
+    assert.equal(defaultErrors.length, 0, "Default tab errors: " + defaultErrors.join("; "));
+    summary.defaultMode = {
+      withoutParam: expectedWithoutParam,
+      withWorkerParam: "live",
+      alternateDefaultConfigVerified: true,
+      liveUrlSelectable: true,
+      errors: defaultErrors.length
+    };
+    await defaultCtx.close();
 
     console.log("ALL SMOKE TESTS PASSED");
     console.log(JSON.stringify(summary, null, 2));
