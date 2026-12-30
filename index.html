@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700' font-size='15'%3ELS%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local SEO Checkup — Free On-Page Audit &amp; Competitor Comparison</title>
+  <meta name="description" content="Free, fast local SEO checkup. Enter your website and an optional competitor to get a transparent 0–100 score, side-by-side comparison, and plain-English fix list." />
+  <meta property="og:title" content="Local SEO Checkup — Free On-Page Audit &amp; Competitor Comparison" />
+  <meta property="og:description" content="Check local SEO fundamentals in seconds: HTTPS, title &amp; H1 service/city match, footer NAP &amp; tel: link, LocalBusiness schema, service links, FAQs, maps, and competitor comparison." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://maxhopium.github.io/local-seo-checkup/" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --pass-bg: #ecfdf5;
+      --pass-text: #065f46;
+      --pass-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --fail-bg: #fef2f2;
+      --fail-text: #991b1b;
+      --fail-border: #fecaca;
+      --info-bg: #f1f5f9;
+      --info-text: #334155;
+      --info-border: #cbd5e1;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header.hero {
+      margin-bottom: 24px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 68ch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-meta {
+      font-size: 0.875rem;
+      color: var(--text-soft);
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface-muted);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-tab[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .mode-hint {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .opt-tag {
+      font-weight: 400;
+      color: var(--text-soft);
+      font-size: 0.8rem;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea {
+      min-height: 120px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .banner {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin-top: 14px;
+      border: 1px solid transparent;
+    }
+
+    .banner-error {
+      background: var(--fail-bg);
+      color: var(--fail-text);
+      border-color: var(--fail-border);
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .banner-info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-color: var(--info-border);
+    }
+
+    .banner-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .scorecard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .score-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--bg);
+      min-width: 0;
+    }
+
+    .score-box.primary {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+    }
+
+    .score-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .score-number-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .score-number {
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .score-denom {
+      font-size: 1rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .score-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      margin: 10px 0 8px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .score-bar-fill.good { background: #059669; }
+    .score-bar-fill.mid { background: #d97706; }
+    .score-bar-fill.low { background: #dc2626; }
+
+    .score-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-pass { background: var(--pass-bg); color: var(--pass-text); border-color: var(--pass-border); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .pill-fail { background: var(--fail-bg); color: var(--fail-text); border-color: var(--fail-border); }
+    .pill-info, .pill-skipped { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .compare-table th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-soft);
+      background: var(--surface-muted);
+    }
+
+    .compare-table th:first-child { width: 24%; }
+    .compare-table.single-site th:first-child { width: 28%; }
+
+    .check-name {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .check-pts {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .cell-summary {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .cell-detail {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .fix-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fix-item {
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      background: #ffffff;
+    }
+
+    .fix-item.priority-High { border-left-color: #dc2626; }
+    .fix-item.priority-Medium { border-left-color: #d97706; }
+    .fix-item.priority-Low { border-left-color: #0f766e; }
+
+    .fix-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .fix-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .fix-why {
+      margin: 4px 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .fix-action {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.done {
+      background: var(--pass-bg);
+      border-color: var(--pass-border);
+    }
+
+    .checklist-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .checklist-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .checklist-query {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 16px 12px 36px;
+      }
+
+      .card {
+        padding: 16px 14px;
+      }
+
+      .form-grid,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .compare-table,
+      .compare-table thead,
+      .compare-table tbody,
+      .compare-table tr,
+      .compare-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .compare-table thead {
+        display: none;
+      }
+
+      .compare-table tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: var(--bg);
+      }
+
+      .compare-table td {
+        border: 0;
+        padding: 6px 0;
+      }
+
+      .compare-table td[data-col-label]::before {
+        content: attr(data-col-label);
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--text-soft);
+        margin-bottom: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="brand-row">
+        <span class="brand-badge" aria-hidden="true">LS</span>
+        <span class="brand-name">Local SEO Checkup</span>
+      </div>
+      <h1>Free Local SEO Checkup &amp; Competitor Comparison</h1>
+      <p class="subtitle">
+        Check the on-page local SEO signals Google and AI assistants read directly from your site—HTTPS, service &amp; city context in titles/H1, 1-tap phone &amp; footer NAP, LocalBusiness schema, service links, and FAQs—side by side with a local competitor.
+      </p>
+    </header>
+
+    <main>
+      <section class="card" aria-label="Checkup Form">
+        <div class="mode-bar">
+          <div class="mode-tabs" role="group" aria-label="Input mode">
+            <button type="button" id="btnModeLive" class="mode-tab" aria-pressed="true">Live URL Fetch</button>
+            <button type="button" id="btnModePaste" class="mode-tab" aria-pressed="false">Paste HTML (No Backend)</button>
+          </div>
+          <span class="mode-hint" id="modeHint">Fetches live page, HTTPS redirect, robots.txt, and sitemap.xml.</span>
+        </div>
+
+        <form id="checkupForm" novalidate>
+          <!-- Live URL inputs -->
+          <div id="liveInputs" class="form-grid">
+            <div class="field">
+              <label for="yourUrl">Your website URL</label>
+              <input id="yourUrl" name="yourUrl" type="url" placeholder="https://yourbusiness.com" autocomplete="url" required />
+            </div>
+            <div class="field">
+              <label for="compUrl">Competitor website URL <span class="opt-tag">(optional)</span></label>
+              <input id="compUrl" name="compUrl" type="url" placeholder="https://competitor.com" autocomplete="url" />
+            </div>
+          </div>
+
+          <!-- Paste HTML fallback inputs -->
+          <div id="pasteInputs" class="form-grid hidden">
+            <div class="field full">
+              <label for="yourHtml">Paste your homepage HTML <span class="opt-tag">(View Page Source &rarr; Copy &amp; Paste)</span></label>
+              <textarea id="yourHtml" name="yourHtml" placeholder="&lt;!doctype html&gt;&lt;html&gt;..."></textarea>
+            </div>
+            <div class="field full">
+              <label for="compHtml">Paste competitor HTML <span class="opt-tag">(optional)</span></label>
+              <textarea id="compHtml" name="compHtml" placeholder="Optional: paste competitor page source for side-by-side comparison"></textarea>
+            </div>
+          </div>
+
+          <!-- Optional business context (Business name, Primary service, City) -->
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="bizName">Business name <span class="opt-tag">(optional)</span></label>
+              <input id="bizName" name="bizName" type="text" placeholder="e.g., Harbor Dental" />
+            </div>
+            <div class="field">
+              <label for="bizService">Primary service <span class="opt-tag">(optional)</span></label>
+              <input id="bizService" name="bizService" type="text" placeholder="e.g., plumber, dentist, coffee shop" />
+            </div>
+            <div class="field">
+              <label for="bizCity">City or town <span class="opt-tag">(optional)</span></label>
+              <input id="bizCity" name="bizCity" type="text" placeholder="e.g., Portland" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="runBtn" class="btn-primary">Run Local SEO Checkup</button>
+            <label class="checkbox-inline" id="psiToggleWrap">
+              <input type="checkbox" id="includeSpeed" checked />
+              <span>Also check mobile speed (Google PageSpeed Insights)</span>
+            </label>
+          </div>
+
+          <div id="statusBanner" class="banner hidden" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Results container -->
+      <div id="resultsWrap" class="hidden">
+        <!-- 1. Scorecard -->
+        <section class="card" aria-labelledby="scorecardHeading">
+          <div class="card-header">
+            <h2 id="scorecardHeading" class="card-title">1. Local SEO Scorecard</h2>
+            <span id="scoreModeNote" class="card-meta"></span>
+          </div>
+          <div id="scorecardGrid" class="scorecard-grid"></div>
+        </section>
+
+        <!-- 2. Side-by-side Comparison -->
+        <section class="card" aria-labelledby="compareHeading">
+          <div class="card-header">
+            <h2 id="compareHeading" class="card-title">2. Check-by-Check Breakdown</h2>
+            <span id="compareMeta" class="card-meta"></span>
+          </div>
+          <div id="compareContainer"></div>
+        </section>
+
+        <!-- 3. Prioritized Fix List -->
+        <section class="card" aria-labelledby="fixesHeading">
+          <div class="card-header">
+            <h2 id="fixesHeading" class="card-title">3. Prioritized Fix List</h2>
+            <span id="fixesMeta" class="card-meta"></span>
+          </div>
+          <div class="filter-pills" id="fixFilters" role="group" aria-label="Filter fixes by priority"></div>
+          <div id="fixList" class="fix-list"></div>
+        </section>
+
+        <!-- Optional future affiliate slot (hidden & disabled in v1) -->
+        <section id="affiliateSlot" class="card hidden" aria-label="Recommended Tools"></section>
+
+        <!-- 4. Manual Checklist -->
+        <section class="card" aria-labelledby="manualHeading">
+          <div class="card-header">
+            <h2 id="manualHeading" class="card-title">4. Check These Yourself (Off-Page &amp; AI Local Signals)</h2>
+            <span id="manualProgress" class="card-meta">0 of 5 checked</span>
+          </div>
+          <p class="subtitle" style="margin-bottom: 14px; font-size: 0.9rem;">
+            No free page scanner can read Google Business Profile internals, live neighborhood map grids, or AI search citations reliably. Run through these five quick checks by hand:
+          </p>
+          <div id="manualChecklist" class="checklist"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>Tool only &mdash; not SEO or business advice.</span>
+      <a href="./privacy.html">Privacy</a>
+    </footer>
+  </div>
+
+  <script src="./parser.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------------------------------------------------------------
+      // Configuration
+      // Set DEFAULT_WORKER_URL to your deployed Cloudflare Worker URL once live,
+      // e.g. "https://local-seo-proxy.<your-subdomain>.workers.dev"
+      // Can be overridden via ?worker=http://127.0.0.1:PORT for testing.
+      // ---------------------------------------------------------------
+      const DEFAULT_WORKER_URL = "";
+
+      // Disabled-by-default affiliate config hook for post-approval v1.1+
+      // Keep enabled: false in v1 (no fake links or placeholder banners).
+      const AFFILIATE_CONFIG = {
+        enabled: false,
+        disclosure: "Disclosure: Some links below are affiliate links. If you sign up through them, this free tool may earn a commission at no extra cost to you.",
+        // Optional inline link for the 7x7 local grid rank check manual item:
+        gridTrackerLink: null, // e.g., { label: "Run a 7x7 local grid scan with SE Ranking", url: "https://..." }
+        links: [
+          // Example once approved:
+          // { name: "SE Ranking", tagline: "Track 7x7 local map grid rankings & citations", url: "https://..." },
+          // { name: "Mangools", tagline: "Simple local keyword research & SERP checks", url: "https://..." }
+        ]
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const WORKER_URL = (params.get("worker") || DEFAULT_WORKER_URL).replace(/\/+$/, "");
+      const PSI_ENDPOINT = params.get("psi") || "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
+
+      const state = {
+        mode: "live",
+        yourReport: null,
+        compReport: null,
+        fixFilter: "All",
+        speedInfo: null,
+        checkedManualIds: new Set()
+      };
+
+      const els = {
+        btnModeLive: document.getElementById("btnModeLive"),
+        btnModePaste: document.getElementById("btnModePaste"),
+        modeHint: document.getElementById("modeHint"),
+        liveInputs: document.getElementById("liveInputs"),
+        pasteInputs: document.getElementById("pasteInputs"),
+        psiToggleWrap: document.getElementById("psiToggleWrap"),
+        yourUrl: document.getElementById("yourUrl"),
+        compUrl: document.getElementById("compUrl"),
+        yourHtml: document.getElementById("yourHtml"),
+        compHtml: document.getElementById("compHtml"),
+        bizName: document.getElementById("bizName"),
+        bizService: document.getElementById("bizService"),
+        bizCity: document.getElementById("bizCity"),
+        includeSpeed: document.getElementById("includeSpeed"),
+        runBtn: document.getElementById("runBtn"),
+        form: document.getElementById("checkupForm"),
+        statusBanner: document.getElementById("statusBanner"),
+        resultsWrap: document.getElementById("resultsWrap"),
+        scoreModeNote: document.getElementById("scoreModeNote"),
+        scorecardGrid: document.getElementById("scorecardGrid"),
+        compareMeta: document.getElementById("compareMeta"),
+        compareContainer: document.getElementById("compareContainer"),
+        fixesMeta: document.getElementById("fixesMeta"),
+        fixFilters: document.getElementById("fixFilters"),
+        fixList: document.getElementById("fixList"),
+        manualChecklist: document.getElementById("manualChecklist"),
+        manualProgress: document.getElementById("manualProgress"),
+        affiliateSlot: document.getElementById("affiliateSlot")
+      };
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function buildManualItems(primaryService, city) {
+        const svc = primaryService || "[service]";
+        const loc = city || "[city]";
+        const aiQuery = "best " + svc + " in " + loc;
+
+        return [
+          {
+            id: "grid_rank",
+            title: "Baseline 7×7 local map grid rank check",
+            desc: "Check where you rank across a 7×7 grid from real customer neighborhoods—not just from your office or parking lot, where Google biases results toward your own pin.",
+            extraHtml:
+              AFFILIATE_CONFIG.enabled && AFFILIATE_CONFIG.gridTrackerLink
+                ? '<div style="margin-top:5px;"><a href="' +
+                  escapeHtml(AFFILIATE_CONFIG.gridTrackerLink.url) +
+                  '" target="_blank" rel="noopener noreferrer sponsored">' +
+                  escapeHtml(AFFILIATE_CONFIG.gridTrackerLink.label) +
+                  "</a> (affiliate link)</div>"
+                : ""
+          },
+          {
+            id: "gbp",
+            title: "Google Business Profile fundamentals",
+            desc: "Confirm your primary category matches your core service, add only true secondary categories, avoid keyword-stuffing your business name (suspension risk), write 300-character service descriptions, set upcoming holiday hours, and add a UTM-tagged website link."
+          },
+          {
+            id: "reviews",
+            title: "Review velocity over raw count",
+            desc: "Compare your monthly new review pace against the top-3 map competitors (not just total count). Ask happy customers the same day, reply to every review within 24 hours, and follow FTC anti-gating rules (never screen out unhappy customers before asking for reviews)."
+          },
+          {
+            id: "ai_listings",
+            title: "2027 AI search & non-Google listings",
+            desc: "Claim Apple Business Connect and Bing Places. Claim your ChatGPT business profile (beta launched November 2026) and make sure Yelp hours, services, and photos match your Google Business Profile verbatim since Yelp feeds OpenAI's local results. Then check which directories ChatGPT, Gemini, and Google AI Mode cite when you search:",
+            extraHtml: '<span class="checklist-query">"' + escapeHtml(aiQuery) + '"</span>'
+          },
+          {
+            id: "citations",
+            title: "Core local citations & community mentions",
+            desc: "Verify your business name, street address, and phone match verbatim across Yelp, Facebook, BBB, and local Chamber or neighborhood directories. Make sure your Yelp hours, services, and photos match your Google Business Profile verbatim, since Yelp feeds OpenAI's local results."
+          }
+        ];
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        const isLive = mode === "live";
+        els.btnModeLive.setAttribute("aria-pressed", String(isLive));
+        els.btnModePaste.setAttribute("aria-pressed", String(!isLive));
+        els.liveInputs.classList.toggle("hidden", !isLive);
+        els.pasteInputs.classList.toggle("hidden", isLive);
+        els.psiToggleWrap.classList.toggle("hidden", !isLive);
+        els.modeHint.textContent = isLive
+          ? "Fetches live page, HTTPS redirect, robots.txt, and sitemap.xml."
+          : "Runs 100% in your browser. Network checks (HTTPS redirect, robots.txt, sitemap) are skipped without penalty.";
+      }
+
+      function showBanner(type, htmlContent) {
+        els.statusBanner.className = "banner banner-" + type;
+        els.statusBanner.innerHTML = htmlContent;
+        els.statusBanner.classList.remove("hidden");
+      }
+
+      function hideBanner() {
+        els.statusBanner.classList.add("hidden");
+        els.statusBanner.innerHTML = "";
+      }
+
+      function statusBadge(status) {
+        const labels = {
+          pass: "Pass",
+          warn: "Needs Work",
+          fail: "Missing",
+          info: "Info",
+          skipped: "Skipped"
+        };
+        return '<span class="pill pill-' + escapeHtml(status) + '">' + escapeHtml(labels[status] || status) + "</span>";
+      }
+
+      function scoreTierClass(score) {
+        if (score >= 80) return "good";
+        if (score >= 55) return "mid";
+        return "low";
+      }
+
+      function displayHost(url, fallbackLabel) {
+        if (!url) return fallbackLabel;
+        try {
+          return new URL(url).hostname.replace(/^www\./, "");
+        } catch {
+          return url;
+        }
+      }
+
+      async function fetchViaWorker(rawUrl) {
+        if (!WORKER_URL) {
+          return {
+            ok: false,
+            blocked: true,
+            error: "Live fetch proxy is not configured yet. Switch to Paste-HTML mode below to run checks right now."
+          };
+        }
+        const endpoint = WORKER_URL + "/?url=" + encodeURIComponent(rawUrl);
+        try {
+          const res = await fetch(endpoint, { method: "GET" });
+          const data = await res.json().catch(function () { return null; });
+          if (!res.ok || !data || !data.ok) {
+            return {
+              ok: false,
+              blocked: true,
+              error: (data && data.error) || "Could not fetch that URL (HTTP " + res.status + "). Try Paste-HTML mode instead."
+            };
+          }
+          return data;
+        } catch {
+          return {
+            ok: false,
+            blocked: true,
+            error: "Could not reach the fetch proxy. Switch to Paste-HTML mode below to inspect your page directly."
+          };
+        }
+      }
+
+      async function fetchMobileSpeed(targetUrl) {
+        try {
+          const url = PSI_ENDPOINT + "?url=" + encodeURIComponent(targetUrl) + "&strategy=mobile&category=performance";
+          const controller = new AbortController();
+          const timer = setTimeout(function () { controller.abort(); }, 10000);
+          let res;
+          try {
+            res = await fetch(url, { signal: controller.signal });
+          } finally {
+            clearTimeout(timer);
+          }
+          if (!res.ok) {
+            return { available: false, message: "Speed check unavailable right now" };
+          }
+          const json = await res.json().catch(function () { return null; });
+          const rawScore = json && json.lighthouseResult && json.lighthouseResult.categories && json.lighthouseResult.categories.performance && json.lighthouseResult.categories.performance.score;
+          if (typeof rawScore !== "number") {
+            return { available: false, message: "Speed check unavailable right now" };
+          }
+          const score = Math.round(rawScore * 100);
+          const lcp = json.lighthouseResult.audits && json.lighthouseResult.audits["largest-contentful-paint"] && json.lighthouseResult.audits["largest-contentful-paint"].displayValue;
+          return {
+            available: true,
+            score,
+            lcp: lcp || ""
+          };
+        } catch {
+          return { available: false, message: "Speed check unavailable right now" };
+        }
+      }
+
+      function renderScorecard() {
+        const you = state.yourReport;
+        const comp = state.compReport;
+        if (!you) return;
+
+        els.scoreModeNote.textContent =
+          you.mode === "paste"
+            ? "Paste-HTML mode • Scored from " + you.checksRan + " checks that ran (" + you.checksSkipped + " network checks skipped without penalty)"
+            : "Live URL mode • Scored from " + you.checksRan + " checks (" + you.pointsEarned + " / " + you.pointsPossible + " points)";
+
+        const cards = [];
+
+        cards.push(
+          '<div class="score-box primary">' +
+            '<div class="score-label">Your Site — ' + escapeHtml(displayHost(you.url, "Pasted HTML")) + "</div>" +
+            '<div class="score-number-row"><span class="score-number">' + you.score + '</span><span class="score-denom">/ 100</span></div>' +
+            '<div class="score-bar-track"><div class="score-bar-fill ' + scoreTierClass(you.score) + '" style="width:' + you.score + '%"></div></div>' +
+            '<div class="score-sub">' + you.pointsEarned + " of " + you.pointsPossible + " points earned</div>" +
+            '<div class="pill-row">' +
+              '<span class="pill pill-fail">' + you.fixCounts.High + " High</span>" +
+              '<span class="pill pill-warn">' + you.fixCounts.Medium + " Medium</span>" +
+              '<span class="pill pill-info">' + you.fixCounts.Low + " Low</span>" +
+            "</div>" +
+          "</div>"
+        );
+
+        if (comp) {
+          const diff = you.score - comp.score;
+          const diffText =
+            diff > 0
+              ? "You lead by +" + diff + " pts"
+              : diff < 0
+              ? "Competitor leads by +" + Math.abs(diff) + " pts"
+              : "Tied on on-page score";
+          cards.push(
+            '<div class="score-box">' +
+              '<div class="score-label">Competitor — ' + escapeHtml(displayHost(comp.url, "Pasted HTML")) + "</div>" +
+              '<div class="score-number-row"><span class="score-number">' + comp.score + '</span><span class="score-denom">/ 100</span></div>' +
+              '<div class="score-bar-track"><div class="score-bar-fill ' + scoreTierClass(comp.score) + '" style="width:' + comp.score + '%"></div></div>' +
+              '<div class="score-sub">' + comp.pointsEarned + " of " + comp.pointsPossible + " points • " + escapeHtml(diffText) + "</div>" +
+            "</div>"
+          );
+        }
+
+        if (state.speedInfo) {
+          if (state.speedInfo.loading) {
+            cards.push(
+              '<div class="score-box" id="speedScoreBox">' +
+                '<div class="score-label">Mobile Speed (PageSpeed Insights)</div>' +
+                '<div class="score-sub" style="margin-top:10px;">Checking mobile performance…</div>' +
+              "</div>"
+            );
+          } else if (state.speedInfo.available) {
+            cards.push(
+              '<div class="score-box" id="speedScoreBox">' +
+                '<div class="score-label">Mobile Speed (PageSpeed Insights)</div>' +
+                '<div class="score-number-row"><span class="score-number">' + state.speedInfo.score + '</span><span class="score-denom">/ 100</span></div>' +
+                '<div class="score-bar-track"><div class="score-bar-fill ' + scoreTierClass(state.speedInfo.score) + '" style="width:' + state.speedInfo.score + '%"></div></div>' +
+                '<div class="score-sub">' + (state.speedInfo.lcp ? "Largest Contentful Paint: " + escapeHtml(state.speedInfo.lcp) : "Informational — separate from on-page score") + "</div>" +
+              "</div>"
+            );
+          } else {
+            cards.push(
+              '<div class="score-box" id="speedScoreBox">' +
+                '<div class="score-label">Mobile Speed (PageSpeed Insights)</div>' +
+                '<div class="score-sub" style="margin-top:10px;font-weight:600;color:var(--text-muted);">' + escapeHtml(state.speedInfo.message || "Speed check unavailable right now") + "</div>" +
+                '<div class="score-sub" style="margin-top:4px;">Your on-page report below is unaffected.</div>' +
+              "</div>"
+            );
+          }
+        }
+
+        els.scorecardGrid.innerHTML = cards.join("");
+      }
+
+      function renderComparison() {
+        const you = state.yourReport;
+        const comp = state.compReport;
+        const yourLabel = "Your Site (" + displayHost(you.url, "Pasted HTML") + ")";
+        const compLabel = comp ? "Competitor (" + displayHost(comp.url, "Pasted HTML") + ")" : "";
+
+        els.compareMeta.textContent = comp ? "Side-by-side comparison" : "Single-site breakdown";
+
+        const compById = {};
+        if (comp) {
+          for (const c of comp.checks) compById[c.id] = c;
+        }
+
+        const rows = you.checks.map(function (c) {
+          const ptsText = c.pointsPossible > 0 ? c.pointsEarned + "/" + c.pointsPossible + " pts" : (c.ran ? "Info only" : "Skipped");
+          const youCell =
+            '<td data-col-label="' + escapeHtml(yourLabel) + '">' +
+              statusBadge(c.status) +
+              '<div class="cell-summary">' + escapeHtml(c.summary) + "</div>" +
+              '<div class="cell-detail">' + escapeHtml(c.detail) + "</div>" +
+            "</td>";
+
+          let compCell = "";
+          if (comp) {
+            const cc = compById[c.id];
+            compCell = cc
+              ? '<td data-col-label="' + escapeHtml(compLabel) + '">' +
+                  statusBadge(cc.status) +
+                  '<div class="cell-summary">' + escapeHtml(cc.summary) + "</div>" +
+                  '<div class="cell-detail">' + escapeHtml(cc.detail) + "</div>" +
+                "</td>"
+              : '<td data-col-label="' + escapeHtml(compLabel) + '">—</td>';
+          }
+
+          return (
+            "<tr>" +
+              '<td><div class="check-name">' + escapeHtml(c.label) + '</div><div class="check-pts">' + escapeHtml(ptsText) + "</div></td>" +
+              youCell +
+              compCell +
+            "</tr>"
+          );
+        });
+
+        const tableClass = comp ? "compare-table" : "compare-table single-site";
+        els.compareContainer.innerHTML =
+          '<table class="' + tableClass + '">' +
+            "<thead><tr>" +
+              "<th>Check</th>" +
+              "<th>" + escapeHtml(yourLabel) + "</th>" +
+              (comp ? "<th>" + escapeHtml(compLabel) + "</th>" : "") +
+            "</tr></thead>" +
+            "<tbody>" + rows.join("") + "</tbody>" +
+          "</table>";
+      }
+
+      function renderFixes() {
+        const you = state.yourReport;
+        const total = you.fixes.length;
+        els.fixesMeta.textContent = total === 0 ? "No on-page issues found" : total + " prioritized action" + (total === 1 ? "" : "s");
+
+        const filterDefs = [
+          { key: "All", label: "All (" + total + ")" },
+          { key: "High", label: "High (" + you.fixCounts.High + ")" },
+          { key: "Medium", label: "Medium (" + you.fixCounts.Medium + ")" },
+          { key: "Low", label: "Low (" + you.fixCounts.Low + ")" }
+        ];
+
+        els.fixFilters.innerHTML = filterDefs
+          .map(function (f) {
+            const active = state.fixFilter === f.key;
+            return '<button type="button" class="filter-btn" data-filter="' + f.key + '" aria-pressed="' + active + '">' + escapeHtml(f.label) + "</button>";
+          })
+          .join("");
+
+        const visibleFixes = state.fixFilter === "All"
+          ? you.fixes
+          : you.fixes.filter(function (item) { return item.priority === state.fixFilter; });
+
+        if (visibleFixes.length === 0) {
+          els.fixList.innerHTML =
+            '<div class="banner banner-info" style="margin-top:0;">' +
+              (total === 0
+                ? "Great work — every on-page check that ran passed cleanly. Use the manual checklist below for off-page local signals."
+                : "No " + escapeHtml(state.fixFilter) + "-priority fixes in this report.") +
+            "</div>";
+          return;
+        }
+
+        const pillMap = { High: "pill-fail", Medium: "pill-warn", Low: "pill-info" };
+        els.fixList.innerHTML = visibleFixes
+          .map(function (f) {
+            return (
+              '<article class="fix-item priority-' + escapeHtml(f.priority) + '">' +
+                '<div class="fix-head">' +
+                  '<span class="pill ' + (pillMap[f.priority] || "pill-info") + '">' + escapeHtml(f.priority) + " Priority</span>" +
+                  '<span class="fix-title">' + escapeHtml(f.title) + "</span>" +
+                "</div>" +
+                '<p class="fix-why">' + escapeHtml(f.why) + "</p>" +
+                '<p class="fix-action"><strong>Next step:</strong> ' + escapeHtml(f.action) + "</p>" +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
+      function renderManualChecklist() {
+        const items = buildManualItems(els.bizService.value.trim(), els.bizCity.value.trim());
+        els.manualChecklist.innerHTML = items.map(function (item) {
+          const isChecked = state.checkedManualIds.has(item.id);
+          return (
+            '<label class="checklist-item' + (isChecked ? " done" : "") + '" data-check-id="' + escapeHtml(item.id) + '">' +
+              '<input type="checkbox" value="' + escapeHtml(item.id) + '"' + (isChecked ? " checked" : "") + " />" +
+              "<div>" +
+                '<div class="checklist-title">' + escapeHtml(item.title) + "</div>" +
+                '<div class="checklist-desc">' + escapeHtml(item.desc) + (item.extraHtml ? item.extraHtml : "") + "</div>" +
+              "</div>" +
+            "</label>"
+          );
+        }).join("");
+        updateManualProgress();
+      }
+
+      function updateManualProgress() {
+        const boxes = els.manualChecklist.querySelectorAll('input[type="checkbox"]');
+        let checked = 0;
+        boxes.forEach(function (box) {
+          const wrap = box.closest(".checklist-item");
+          if (box.checked) {
+            state.checkedManualIds.add(box.value);
+            checked += 1;
+          } else {
+            state.checkedManualIds.delete(box.value);
+          }
+          if (wrap) wrap.classList.toggle("done", box.checked);
+        });
+        els.manualProgress.textContent = checked + " of " + boxes.length + " checked";
+      }
+
+      function renderAffiliateHook() {
+        if (!AFFILIATE_CONFIG.enabled || !AFFILIATE_CONFIG.links || AFFILIATE_CONFIG.links.length === 0) {
+          els.affiliateSlot.classList.add("hidden");
+          return;
+        }
+        const items = AFFILIATE_CONFIG.links
+          .map(function (l) {
+            return '<li><a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer sponsored">' + escapeHtml(l.name) + "</a> — " + escapeHtml(l.tagline) + "</li>";
+          })
+          .join("");
+        els.affiliateSlot.innerHTML =
+          '<h2 class="card-title" style="margin-bottom:8px;">Optional Deeper Local SEO Tools</h2>' +
+          '<p class="card-meta" style="margin-top:0;">' + escapeHtml(AFFILIATE_CONFIG.disclosure) + "</p>" +
+          '<ul style="margin:10px 0 0;padding-left:20px;">' + items + "</ul>";
+        els.affiliateSlot.classList.remove("hidden");
+      }
+
+      function renderAllResults() {
+        renderScorecard();
+        renderComparison();
+        renderFixes();
+        renderManualChecklist();
+        renderAffiliateHook();
+        els.resultsWrap.classList.remove("hidden");
+      }
+
+      function triggerPasteFallbackBanner(message) {
+        showBanner(
+          "warn",
+          "<strong>Live fetch could not read that site:</strong> " +
+            escapeHtml(message) +
+            '<div class="banner-actions">' +
+              '<button type="button" id="switchToPasteBtn" class="btn-secondary">Switch to Paste-HTML Fallback</button>' +
+            "</div>"
+        );
+        const btn = document.getElementById("switchToPasteBtn");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            setMode("paste");
+            els.yourHtml.focus();
+          });
+        }
+      }
+
+      async function handleSubmit(evt) {
+        evt.preventDefault();
+        hideBanner();
+        state.fixFilter = "All";
+        state.speedInfo = null;
+
+        const bizName = els.bizName.value.trim();
+        const bizService = els.bizService.value.trim();
+        const bizCity = els.bizCity.value.trim();
+
+        if (state.mode === "paste") {
+          const yourHtml = els.yourHtml.value.trim();
+          const compHtml = els.compHtml.value.trim();
+          if (yourHtml.length < 15) {
+            showBanner("error", "Please paste your page HTML source before running the checkup.");
+            return;
+          }
+          state.yourReport = window.LocalSeoParser.analyzePage({
+            html: yourHtml,
+            mode: "paste",
+            businessName: bizName,
+            primaryService: bizService,
+            city: bizCity
+          });
+          state.compReport = compHtml.length >= 15
+            ? window.LocalSeoParser.analyzePage({ html: compHtml, mode: "paste", primaryService: bizService, city: bizCity })
+            : null;
+          renderAllResults();
+          return;
+        }
+
+        const yourUrl = els.yourUrl.value.trim();
+        const compUrl = els.compUrl.value.trim();
+        if (!yourUrl) {
+          showBanner("error", "Please enter your website URL to run a live checkup.");
+          return;
+        }
+
+        els.runBtn.disabled = true;
+        els.runBtn.textContent = "Checking site…";
+
+        try {
+          const fetches = [fetchViaWorker(yourUrl)];
+          if (compUrl) fetches.push(fetchViaWorker(compUrl));
+          const results = await Promise.all(fetches);
+          const yourRes = results[0];
+          const compRes = compUrl ? results[1] : null;
+
+          if (!yourRes.ok) {
+            triggerPasteFallbackBanner(yourRes.error);
+            return;
+          }
+
+          state.yourReport = window.LocalSeoParser.analyzePage({
+            html: yourRes.html,
+            url: yourRes.finalUrl,
+            mode: "live",
+            fetchMeta: yourRes.fetchMeta,
+            businessName: bizName,
+            primaryService: bizService,
+            city: bizCity
+          });
+
+          if (compUrl && compRes && compRes.ok) {
+            state.compReport = window.LocalSeoParser.analyzePage({
+              html: compRes.html,
+              url: compRes.finalUrl,
+              mode: "live",
+              fetchMeta: compRes.fetchMeta,
+              primaryService: bizService,
+              city: bizCity
+            });
+          } else {
+            state.compReport = null;
+            if (compUrl && compRes && !compRes.ok) {
+              showBanner(
+                "warn",
+                "Your site report is ready, but the competitor site could not be fetched (" +
+                  escapeHtml(compRes.error) +
+                  "). You can compare both anytime in Paste-HTML mode."
+              );
+            }
+          }
+
+          const wantSpeed = els.includeSpeed.checked;
+          if (wantSpeed) {
+            state.speedInfo = { loading: true };
+          }
+
+          renderAllResults();
+
+          if (wantSpeed) {
+            const speedResult = await fetchMobileSpeed(yourRes.finalUrl);
+            state.speedInfo = speedResult;
+            renderScorecard();
+          }
+        } finally {
+          els.runBtn.disabled = false;
+          els.runBtn.textContent = "Run Local SEO Checkup";
+        }
+      }
+
+      els.btnModeLive.addEventListener("click", function () {
+        hideBanner();
+        setMode("live");
+      });
+      els.btnModePaste.addEventListener("click", function () {
+        hideBanner();
+        setMode("paste");
+      });
+      els.form.addEventListener("submit", handleSubmit);
+      els.fixFilters.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-filter]");
+        if (!btn) return;
+        state.fixFilter = btn.getAttribute("data-filter") || "All";
+        renderFixes();
+      });
+      els.manualChecklist.addEventListener("change", updateManualProgress);
+
+      renderManualChecklist();
+      setMode("live");
+    })();
+  </script>
+</body>
+</html>
